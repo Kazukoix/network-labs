@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyril Tagana – Network Labs Portfolio</title>
+<meta name="claude:search" content="A portfolio page listing 46 Cisco Packet Tracer networking labs by Cyril Tagana, grouped into fundamentals, switching, routing, security, IP services and voice/QoS/wireless. Visitors filter the labs by topic. Looks like a clean developer portfolio with lab cards.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#16202e;--muted:#5b6778;--line:#dde3ec;--accent:#1f5fbf;--chip:#e8eefb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1621;--card:#172131;--text:#e8edf5;--muted:#9aa7ba;--line:#26334a;--accent:#6aa5ff;--chip:#1e2c45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1621;--card:#172131;--text:#e8edf5;--muted:#9aa7ba;--line:#26334a;--accent:#6aa5ff;--chip:#1e2c45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px;max-width:62ch}
+.links a{color:var(--accent);text-decoration:none;margin-right:16px;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{display:block;font-size:1.4rem;color:var(--accent)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 14px;border-radius:99px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.day{font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.card h3{margin:3px 0 6px;font-size:1.02rem}
+.card p{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.tag{display:inline-block;background:var(--chip);color:var(--text);font-size:.74rem;padding:2px 9px;border-radius:99px}
+.dl{font-size:.78rem;color:var(--accent);text-decoration:none;margin-left:6px;font-weight:600}
+.feat{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:16px 18px;margin:8px 0 18px}
+.feat h2{margin:2px 0 6px;font-size:1.15rem}.feat p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.note{margin-top:30px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Network Labs Portfolio</h1>
+<p class="sub">Hands-on Cisco Packet Tracer labs completed during CCNA-level study by Cyril Emmanuel Y. Tagana, BSIT graduate seeking an entry-level network engineering role.</p>
+<div class="links"><a href="https://www.linkedin.com/in/cyril-emmanuel-tagana-61759a296/">LinkedIn</a><a href="mailto:cyriltgna@gmail.com">cyriltgna@gmail.com</a></div>
+<div class="feat"><div class="day">Featured capstone</div><h2>CCNA Mega Lab</h2>
+<p>A capstone lab that brings together the topics studied across the course, including LAN switching, routing, network security, IP services and wireless, in one network. Completed from Jeremy&#8217;s IT Lab CCNA course.</p>
+<a class="dl" style="margin-left:0" href="labs/mega-lab/CCNA_Mega_Lab__Jeremy_s_IT_Lab_.pka">Download .pka</a></div>
+<div class="stats">
+<div class="stat"><b>46</b><span>Labs completed</span></div>
+<div class="stat"><b>6</b><span>Topic areas</span></div>
+<div class="stat"><b id="shown">45</b><span>Showing</span></div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter labs by topic"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Each lab is a guided Packet Tracer exercise from Jeremy&#8217;s IT Lab CCNA course. Topology diagrams and verification outputs for individual labs are available on request.</p>
+</div>
+<script>
+const CATS=["Switching & Redundancy","Routing & IPv6","Security","IP Services & NAT","Voice, QoS & Wireless","Fundamentals & Addressing"];
+const L=[
+[1,"Packet Tracer Introduction",5,"Getting familiar with the Packet Tracer environment and tools.","labs/fundamentals-addressing/Day_01_Lab_-_Packet_Tracer_Introduction.pkt"],
+[2,"Connecting Devices",5,"Cabling and connecting end devices, switches and routers.","labs/fundamentals-addressing/Day_02_Lab_-_Connecting_Devices.pkt"],
+[3,"OSI Model",5,"Mapping network functions and traffic to the OSI layers.","labs/fundamentals-addressing/Day_03_Lab_-_OSI_Model.pkt"],
+[4,"Basic Device Security",2,"Securing device access with passwords and login settings.","labs/security/Day_04_Lab_-_Basic_Device_Security.pkt"],
+[6,"Ethernet LAN Switching",5,"How switches learn MAC addresses and forward frames.","labs/fundamentals-addressing/Day_06_Lab_-_Ethernet_LAN_Switching.pkt"],
+[8,"IPv4 Addresses",5,"Assigning and verifying IPv4 addressing.","labs/fundamentals-addressing/Day_08_Lab_-_IPv4_Addresses.pkt"],
+[9,"Interface Configuration",5,"Configuring and verifying router and switch interfaces.","labs/fundamentals-addressing/Day_09_Lab_-_Interface_Configuration.pkt"],
+[11,"Configuring Static Routes",1,"Manual routing between networks.","labs/routing-ipv6/Day_11_Lab_-_Configuring_Static_Routes.pkt"],
+[12,"Life of a Packet",5,"Following a packet across the network end to end.","labs/fundamentals-addressing/Day_12_Lab_-_Life_of_a_Packet.pkt"],
+[15,"VLSM",5,"Subnetting with variable-length masks.","labs/fundamentals-addressing/Day_15_Lab_-_VLSM.pkt"],
+[16,"VLANs (Part 1)",0,"Segmenting a LAN into VLANs and assigning access ports.","labs/switching-redundancy/Day_16_Lab_-_VLANs__Part_1_.pkt"],
+[17,"VLANs (Part 2)",0,"Trunking and VLAN configuration across multiple switches.","labs/switching-redundancy/Day_17_Lab_-_VLANs__Part_2_.pkt"],
+[18,"Multilayer Switching",0,"Inter-VLAN routing on a Layer 3 switch.","labs/switching-redundancy/Day_18_Lab_-_Multilayer_Switching.pkt"],
+[19,"DTP & VTP",0,"Trunk negotiation and VLAN database synchronization.","labs/switching-redundancy/Day_19_Lab_-_DTP___VTP.pkt"],
+[20,"Analyzing STP",0,"Reading root bridge elections, port roles and states.","labs/switching-redundancy/Day_20_Lab_-_Analyzing_STP.pkt"],
+[21,"Configuring Spanning Tree",0,"Controlling the root bridge and port behavior.","labs/switching-redundancy/Day_21_Lab_-_Configuring_Spanning_Tree.pkt"],
+[23,"EtherChannel",0,"Bundling links for more bandwidth and redundancy.","labs/switching-redundancy/Day_23_Lab_-_EtherChannel.pkt"],
+[24,"Floating Static Routes",1,"Backup routes using a higher administrative distance.","labs/routing-ipv6/Day_24_Lab_-_Floating_Static_Routes.pkt"],
+[25,"EIGRP Configuration",1,"Dynamic routing with EIGRP.","labs/routing-ipv6/Day_25_Lab_-_EIGRP_Configuration.pkt"],
+[26,"OSPF (Part 1)",1,"OSPF neighbor relationships and route exchange.","labs/routing-ipv6/Day_26_Lab_-_OSPF__Part_1_.pkt"],
+[27,"OSPF (Part 2)",1,"Extending OSPF configuration across the topology.","labs/routing-ipv6/Day_27_Lab_-_OSPF__Part_2_.pkt"],
+[28,"OSPF (Part 3)",1,"OSPF verification and tuning.","labs/routing-ipv6/Day_28_Lab_-_OSPF__Part_3_.pkt"],
+[29,"HSRP Configuration",0,"First-hop redundancy with a virtual gateway.","labs/switching-redundancy/Day_29_Lab_-_HSRP_Configuration.pkt"],
+[31,"IPv6 Configuration (Part 1)",1,"IPv6 addressing and interface configuration.","labs/routing-ipv6/Day_31_Lab_-_IPv6_Configuration__Part_1_.pkt"],
+[32,"IPv6 Configuration (Part 2)",1,"Further IPv6 configuration and connectivity.","labs/routing-ipv6/Day_32_Lab_-_IPv6_Configuration__Part_2_.pkt"],
+[33,"IPv6 Static Routes",1,"Static routing over IPv6.","labs/routing-ipv6/Day_33_Lab_-_IPv6_Static_Routes.pkt"],
+[34,"Standard ACLs",2,"Filtering traffic by source address.","labs/security/Day_34_Lab_-_Standard_ACLs.pkt"],
+[35,"Extended ACLs",2,"Filtering by protocol, source, destination and port.","labs/security/Day_35_Lab_-_Extended_ACLs.pkt"],
+[37,"NTP",3,"Synchronizing device clocks with a time server.","labs/ip-services-nat/Day_37_Lab_-_NTP.pkt"],
+[38,"DNS",3,"Name resolution for devices on the network.","labs/ip-services-nat/Day_38_Lab_-_DNS.pkt"],
+[39,"DHCP",3,"Automatic IP addressing with a DHCP server.","labs/ip-services-nat/Day_39_Lab_-_DHCP.pkt"],
+[40,"SNMP",3,"Monitoring and managing network devices.","labs/ip-services-nat/Day_40_Lab_-_SNMP.pkt"],
+[41,"Syslog",3,"Centralized logging of device events.","labs/ip-services-nat/Day_41_Lab_-_Syslog.pkt"],
+[42,"SSH",2,"Secure remote management of network devices.","labs/security/Day_42_Lab_-_SSH.pkt"],
+[43,"FTP & TFTP",3,"File transfer for configuration and image backup.","labs/ip-services-nat/Day_43_Lab_-_FTP___TFTP.pkt"],
+[44,"Static NAT",3,"One-to-one address translation.","labs/ip-services-nat/Day_44_Lab_-_Static_NAT.pkt"],
+[45,"Dynamic NAT",3,"Pool-based address translation.","labs/ip-services-nat/Day_45_Lab_-_Dynamic_NAT.pkt"],
+[46,"Voice VLANs",4,"Separating voice and data traffic on access ports.","labs/voice-qos-wireless/Day_46_Lab_-_Voice_VLANs.pkt"],
+[47,"QoS",4,"Prioritizing traffic types across the network.","labs/voice-qos-wireless/Day_47_Lab_-_QoS.pkt"],
+[49,"Port Security",2,"Restricting switch ports to approved devices.","labs/security/Day_49_Lab_-_Port_Security.pkt"],
+[50,"DHCP Snooping",2,"Blocking rogue DHCP servers at the access layer.","labs/security/Day_50_Lab_-_DHCP_Snooping.pkt"],
+[51,"Dynamic ARP Inspection",2,"Preventing ARP spoofing on switch ports.","labs/security/Day_51_Lab_-_Dynamic_ARP_Inspection.pkt"],
+[52,"STP & HSRP Synchronization",0,"Aligning the STP root with the HSRP active router.","labs/switching-redundancy/Day_52_Lab_-_STP___HSRP_Synchronization.pkt"],
+[53,"GRE Tunnels",1,"Tunneling traffic between remote sites.","labs/routing-ipv6/Day_53_Lab_-_GRE_Tunnels.pkt"],
+[58,"Wireless LANs",4,"Wireless LAN setup and client connectivity.","labs/voice-qos-wireless/Day_58_Lab_-_Wireless_LANs.pkt"]
+].sort((a,b)=>a[0]-b[0]);
+let active=-1;
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),shown=document.getElementById("shown");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+ chips.innerHTML="";
+ [["All",-1],...CATS.map((c,i)=>[c,i])].forEach(([t,i])=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=t;
+  b.setAttribute("aria-pressed",active===i);b.onclick=()=>{active=i;render()};chips.appendChild(b);
+ });
+ const list=L.filter(l=>active<0||l[2]===active);
+ shown.textContent=list.length;
+ grid.innerHTML=list.map(l=>`<div class="card"><div class="day">Day ${l[0]}</div><h3>${esc(l[1])}</h3><p>${esc(l[3])}</p><span class="tag">${esc(CATS[l[2]])}</span> <a class="dl" href="${l[4]}">Download .pkt</a></div>`).join("");
+}
+render();
+</script>
+</body>
+</html>
