@@ -2,7 +2,7 @@
 
 Hands-on Cisco Packet Tracer labs completed by **Cyril Emmanuel Y. Tagana** while studying for the CCNA. Labs were completed from the Jeremy's IT Lab CCNA course.
 
-**Live site:** [GitHub](https://github.com/Kazukoix/network-labs)
+**Live site:** [GitHub](https://kazukoix.github.io/network-labs/)
 
 ## Featured
 - `labs/mega-lab/` - CCNA Mega Lab (capstone combining switching, routing, security, IP services and wireless)
